@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Battleship | Mohit Gole</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background: the name "Mohit Gole" repeated as a big outlined watermark -->
+  <div class="bg-name" aria-hidden="true">
+    <span>MOHIT GOLE</span>
+    <span>MOHIT GOLE</span>
+    <span>MOHIT GOLE</span>
+    <span>MOHIT GOLE</span>
+  </div>
+
+  <main class="game">
+
+    <header>
+      <h1>BATTLESHIP</h1>
+      <p class="subtitle">Created by Mohit Gole</p>
+    </header>
+
+    <!-- Status message: tells the player what is happening -->
+    <p id="message" class="message" aria-live="polite">Shuffle your fleet until you like it, then start the battle.</p>
+
+    <div class="controls">
+      <button id="shuffleBtn">Shuffle my fleet</button>
+      <button id="startBtn" class="primary">Start battle</button>
+      <button id="restartBtn">New game</button>
+    </div>
+
+    <section class="boards">
+      <div class="board-box">
+        <h2>Your fleet</h2>
+        <div id="playerBoard" class="board"></div>
+        <ul id="playerShips" class="ship-list"></ul>
+      </div>
+
+      <div class="board-box">
+        <h2>Enemy waters</h2>
+        <div id="enemyBoard" class="board"></div>
+        <ul id="enemyShips" class="ship-list"></ul>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><strong id="shotsStat">0</strong><span>Shots</span></div>
+      <div><strong id="hitsStat">0</strong><span>Hits</span></div>
+      <div><strong id="accuracyStat">0%</strong><span>Accuracy</span></div>
+    </section>
+
+    <section class="how">
+      <h2>How to play</h2>
+      <p>Each side hides 5 ships on a 10 x 10 grid. Click a square in Enemy waters to fire. A red burst is a hit and a white dot is a miss. Sink all 5 enemy ships before the computer sinks yours.</p>
+    </section>
+
+  </main>
+
+  <!-- Game over popup -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+      <button id="playAgainBtn" class="primary">Play again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
